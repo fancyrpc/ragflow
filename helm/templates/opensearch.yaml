@@ -4,7 +4,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ include "ragflow.fullname" . }}-opensearch-data
   annotations:
-    "helm.sh/resource-policy": keep
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
   labels:
     {{- include "ragflow.labels" . | nindent 4 }}
     app.kubernetes.io/component: opensearch
